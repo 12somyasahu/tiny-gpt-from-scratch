@@ -1,0 +1,26 @@
+# Virtual environment & caches
+.venv/
+.hf_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Datasets & tokenized binaries
+data/
+*.bin
+*.parquet
+*.arrow
+
+# Model checkpoints & tokenizer artifacts
+checkpoints/
+artifacts/
+
+# Logs & TensorBoard
+logs/
+runs/
+
+# Environment & OS
+.env
+.DS_Store
+Thumbs.db

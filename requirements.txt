@@ -1,0 +1,7 @@
+datasets>=2.18.0
+tensorboard>=2.16.0
+gradio>=4.0.0
+PyYAML>=6.0
+numpy>=1.26.0
+tqdm>=4.66.0
+pytest>=8.0.0
