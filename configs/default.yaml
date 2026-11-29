@@ -2,10 +2,10 @@ data:
   dataset_name: "roneneldan/TinyStories"
   hf_cache_dir: ".hf_cache"
   processed_dir: "data/processed"
-  max_train_stories: 25000
+  max_train_stories: 250000
   max_val_stories: 2000
   max_test_stories: 2000
-  train_bytes: 20971520
+  train_bytes: 209715200
   val_bytes: 4194304
   min_chars: 50
   max_chars: 4000
@@ -27,7 +27,7 @@ model:
 train:
   batch_size: 16
   grad_accum_steps: 4
-  max_steps: 3000
+  max_steps: 4500
   learning_rate: 6.0e-4
   min_lr: 6.0e-5
   warmup_steps: 150

@@ -10,10 +10,10 @@ class DataConfig:
     dataset_name: str = "roneneldan/TinyStories"
     hf_cache_dir: str = ".hf_cache"
     processed_dir: str = "data/processed"
-    max_train_stories: int = 25000
+    max_train_stories: int = 250000
     max_val_stories: int = 2000
     max_test_stories: int = 2000
-    train_bytes: int = 20971520
+    train_bytes: int = 209715200
     val_bytes: int = 4194304
     min_chars: int = 50
     max_chars: int = 4000
@@ -41,7 +41,7 @@ class ModelConfig:
 class TrainConfig:
     batch_size: int = 16
     grad_accum_steps: int = 4
-    max_steps: int = 3000
+    max_steps: int = 4500
     learning_rate: float = 6.0e-4
     min_lr: float = 6.0e-5
     warmup_steps: int = 150

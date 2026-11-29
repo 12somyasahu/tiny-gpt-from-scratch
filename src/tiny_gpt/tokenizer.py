@@ -190,14 +190,34 @@ class BPETokenizer:
 
 
 if __name__ == "__main__":
+    import argparse
+    from pathlib import Path
+    import numpy as np
+    from tqdm import tqdm
     from tiny_gpt.config import load_config
     from tiny_gpt.data import cache_tokenized_splits, iter_jsonl_texts, prepare_text_splits
 
+    parser = argparse.ArgumentParser(description="Train or run BPE tokenizer.")
+    parser.add_argument("--retokenize-train", action="store_true", help="Keep existing tokenizer/val/test and re-tokenize train.jsonl")
+    args = parser.parse_args()
+
     cfg = load_config()
-    splits = prepare_text_splits(cfg)
-    train_texts = iter_jsonl_texts(splits["train"], limit=cfg.tokenizer.train_max_stories)
-    tok = BPETokenizer(vocab_size=cfg.tokenizer.vocab_size)
-    tok.train(train_texts, vocab_size=cfg.tokenizer.vocab_size)
-    tok.save(cfg.tokenizer.save_path)
-    print(f"Saved tokenizer to {cfg.tokenizer.save_path}")
-    cache_tokenized_splits(cfg, tok)
+    if args.retokenize_train:
+        tok = BPETokenizer.load(cfg.tokenizer.save_path)
+        train_texts = iter_jsonl_texts(Path(cfg.data.processed_dir) / "train.jsonl")
+        all_ids: list[int] = []
+        for text in tqdm(train_texts, desc="Re-tokenizing train", leave=False):
+            all_ids.extend(tok.encode(text))
+            all_ids.append(tok.eos_id)
+        out_bin = Path(cfg.data.processed_dir) / "train.bin"
+        arr = np.array(all_ids, dtype=np.uint16)
+        arr.tofile(out_bin)
+        print(f"Re-cached train.bin: {len(arr):,} tokens ({out_bin.stat().st_size / 1e6:.2f} MB)")
+    else:
+        splits = prepare_text_splits(cfg)
+        train_texts = iter_jsonl_texts(splits["train"], limit=cfg.tokenizer.train_max_stories)
+        tok = BPETokenizer(vocab_size=cfg.tokenizer.vocab_size)
+        tok.train(train_texts, vocab_size=cfg.tokenizer.vocab_size)
+        tok.save(cfg.tokenizer.save_path)
+        print(f"Saved tokenizer to {cfg.tokenizer.save_path}")
+        cache_tokenized_splits(cfg, tok)
